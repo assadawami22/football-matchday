@@ -35,7 +35,7 @@ export async function POST(request) {
       day_type,
       status: 'open',
       main_capacity: main_capacity || 18,
-      bench_capacity: bench_capacity || 5,
+      bench_capacity: bench_capacity || 2,
       match_fee: match_fee || Number(settings.match_fee || 15),
     })
     .select()
