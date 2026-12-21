@@ -31,6 +31,9 @@ export default function AdminDashboard() {
   const [matchPlayers, setMatchPlayers] = useState({ main: [], bench: [] });
   const [matchPlayersLoading, setMatchPlayersLoading] = useState(false);
 
+  const [newMainCap, setNewMainCap] = useState(18);
+const [newBenchCap, setNewBenchCap] = useState(5);
+
   useEffect(() => {
     loadAll();
 
@@ -116,6 +119,12 @@ export default function AdminDashboard() {
       body: JSON.stringify({
         match_date: newMatchDate,
         day_type: newMatchLabel.trim(),
+        body: JSON.stringify({
+          match_date: newMatchDate,
+          day_type: newMatchLabel.trim(),
+          main_capacity: Number(newMainCap),
+          bench_capacity: Number(newBenchCap),
+        }),
       }),
     });
     const data = await res.json().catch(() => ({}));
@@ -306,6 +315,28 @@ export default function AdminDashboard() {
               onChange={(e) => setNewMatchLabel(e.target.value)}
             />
           </div>
+          <div>
+  <label className="label block mb-1.5">عدد الأساسي</label>
+  <input
+    type="number"
+    min="1"
+    dir="ltr"
+    className="input w-24 text-start"
+    value={newMainCap}
+    onChange={(e) => setNewMainCap(e.target.value)}
+  />
+</div>
+<div>
+  <label className="label block mb-1.5">عدد الاحتياط</label>
+  <input
+    type="number"
+    min="0"
+    dir="ltr"
+    className="input w-24 text-start"
+    value={newBenchCap}
+    onChange={(e) => setNewBenchCap(e.target.value)}
+  />
+</div>
           <button className="btn-primary text-sm">فتح مباراة</button>
         </form>
 

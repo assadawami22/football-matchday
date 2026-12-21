@@ -48,7 +48,7 @@ export async function POST(request) {
     if (nextBench) {
       const { error: promoteErr } = await supabase
         .from('registrations')
-        .update({ type: 'main', paid: false, approved: false, rejected: false })
+        .update({ type: 'main', rejected: false })
         .eq('id', nextBench.id);
 
       if (!promoteErr) {

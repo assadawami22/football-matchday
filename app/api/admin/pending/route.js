@@ -12,7 +12,6 @@ export async function GET() {
   const { data, error } = await supabase
     .from('registrations')
     .select('id, type, paid, approved, created_at, players(id, name, phone), matches(match_date, day_type)')
-    .eq('type', 'main')
     .eq('paid', false)
     .eq('approved', false)
     .eq('rejected', false)

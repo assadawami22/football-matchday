@@ -23,9 +23,7 @@ export async function POST(request) {
     return NextResponse.json({ error: 'التسجيل غير موجود.' }, { status: 404 });
   }
 
-  if (reg.type !== 'main') {
-    return NextResponse.json({ error: 'فقط أماكن القائمة الأساسية تتطلب تأكيد الدفع.' }, { status: 400 });
-  }
+
 
   const { error } = await supabase
     .from('registrations')

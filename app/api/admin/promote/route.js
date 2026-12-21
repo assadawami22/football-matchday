@@ -32,7 +32,7 @@ export async function POST(request) {
 
   const { error } = await supabase
     .from('registrations')
-    .update({ type: 'main', paid: false, approved: false })
+    .update({ type: 'main' })
     .eq('id', registration_id);
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });

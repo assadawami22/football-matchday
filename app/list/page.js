@@ -117,19 +117,18 @@ export default function ListPage() {
     } else {
       main.forEach((r, i) => {
         const rowY = y + i * rowHeight;
-        ctx.fillStyle = "rgba(245,241,230,0.03)";
+        ctx.fillStyle = 'rgba(245,241,230,0.03)';
         ctx.fillRect(40, rowY - 8, width - 80, 40);
         drawBadge(rightEdge - 20, rowY + 12, String(i + 1), false);
-        ctx.fillStyle = "#F5F1E6";
-        ctx.font = "bold 18px Tahoma, Arial, sans-serif";
-        ctx.fillText(r.players?.name || "", rightEdge - 55, rowY + 18);
-        if (!r.approved) {
-          ctx.fillStyle = "#C98A2C";
-          ctx.font = "bold 13px Tahoma, Arial, sans-serif";
-          ctx.textAlign = "left";
-          ctx.fillText("بانتظار الدفع", 55, rowY + 18);
-          ctx.textAlign = "right";
-        }
+        ctx.fillStyle = '#F5F1E6';
+        ctx.font = 'bold 18px Tahoma, Arial, sans-serif';
+        ctx.fillText(r.players?.name || '', rightEdge - 55, rowY + 18);
+      
+        ctx.fillStyle = r.paid ? '#4ADE80' : '#E0675A';
+        ctx.font = 'bold 14px Tahoma, Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(r.paid ? 'دفع' : 'لم يدفع', 55, rowY + 18);
+        ctx.textAlign = 'right';
       });
       y += main.length * rowHeight;
     }
@@ -154,12 +153,18 @@ export default function ListPage() {
     } else {
       bench.forEach((r, i) => {
         const rowY = y + i * rowHeight;
-        ctx.fillStyle = "rgba(201,138,44,0.06)";
+        ctx.fillStyle = 'rgba(201,138,44,0.06)';
         ctx.fillRect(40, rowY - 8, width - 80, 40);
         drawBadge(rightEdge - 20, rowY + 12, `إ${i + 1}`, true);
-        ctx.fillStyle = "#F5F1E6";
-        ctx.font = "bold 18px Tahoma, Arial, sans-serif";
-        ctx.fillText(r.players?.name || "", rightEdge - 55, rowY + 18);
+        ctx.fillStyle = '#F5F1E6';
+        ctx.font = 'bold 18px Tahoma, Arial, sans-serif';
+        ctx.fillText(r.players?.name || '', rightEdge - 55, rowY + 18);
+      
+        ctx.fillStyle = r.paid ? '#4ADE80' : '#E0675A';
+        ctx.font = 'bold 14px Tahoma, Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(r.paid ? 'دفع' : 'لم يدفع', 55, rowY + 18);
+        ctx.textAlign = 'right';
       });
       y += bench.length * rowHeight;
     }
@@ -280,27 +285,37 @@ export default function ListPage() {
             <h2 className="label mb-3">
               القائمة الأساسية · {main.length}/{match.main_capacity}
             </h2>
-            <p className="label mb-3">بعد الدفع او التحويل عن طريق  <span className=" text-base text-amber font-semibold whitespace-nowrap "> STC Pay or Barq or Cash</span> اضغط على تم الدفع </p>
+            <p className="label mb-3">
+              بعد الدفع او التحويل عن طريق{" "}
+              <span className=" text-base text-amber font-semibold whitespace-nowrap ">
+                {" "}
+                STC Pay or Barq or Cash
+              </span>{" "}
+              اضغط على تم الدفع{" "}
+            </p>
             <ol className="space-y-2">
               {main.map((r, i) => (
                 <li
                   key={r.id}
                   className="card p-3 flex items-center justify-between gap-3"
                 >
-             <div className="flex items-center gap-3 min-w-0">
-  <span className="badge-number shrink-0">{i + 1}</span>
-  <span className="font-semibold truncate">{r.players?.name}</span>
-</div>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="badge-number shrink-0">{i + 1}</span>
+                    <span className="font-semibold truncate">
+                      {r.players?.name}
+                    </span>
+                  </div>
 
                   <div>
-                  {!r.paid && (
-  <button
-    onClick={() => confirmPaid(r.id)}
-    disabled={busyId === r.id}
-    className="btn bg-green-700 !px-3 !py-1 !text-xs whitespace-nowrap shrink-0 disabled:opacity-50 "     >
-    {busyId === r.id ? "جارٍ التأكيد..." : "تم الدفع"}
-  </button>
-)}
+                    {!r.paid && (
+                      <button
+                        onClick={() => confirmPaid(r.id)}
+                        disabled={busyId === r.id}
+                        className="btn bg-green-700 !px-3 !py-1 !text-xs whitespace-nowrap shrink-0 disabled:opacity-50 "
+                      >
+                        {busyId === r.id ? "جارٍ التأكيد..." : "تم الدفع"}
+                      </button>
+                    )}
 
                     {!r.approved && (
                       <span className="text-xs text-amber font-semibold whitespace-nowrap pr-3">
@@ -323,22 +338,32 @@ export default function ListPage() {
               الاحتياط · {bench.length}/{match.bench_capacity}
             </h2>
             <ol className="space-y-2">
-              {bench.map((r, i) => (
-                <li
-                  key={r.id}
-                  className="card p-3 flex items-center gap-3 border-amber/20"
-                >
-                  <span className="badge-number bg-amber/20">إ{i + 1}</span>
-                  <span className="font-semibold text-orange-400">
-                    {r.players?.name}
-                  </span>
-                </li>
-              ))}
-              {bench.length === 0 && (
-                <li className="text-chalk/50 text-sm">
-                  لا يوجد أحد على الاحتياط.
-                </li>
-              )}
+            {bench.map((r, i) => (
+  <li key={r.id} className="card p-3 flex items-center justify-between gap-3 border-amber/20">
+    <div className="flex items-center gap-3 min-w-0">
+      <span className="badge-number bg-amber/20 shrink-0">إ{i + 1}</span>
+      <span className="font-semibold text-orange-400 truncate">{r.players?.name}</span>
+    </div>
+
+    <div>
+      {!r.paid && (
+        <button
+          onClick={() => confirmPaid(r.id)}
+          disabled={busyId === r.id}
+          className="btn bg-green-700 !px-3 !py-1 !text-xs whitespace-nowrap shrink-0 disabled:opacity-50"
+        >
+          {busyId === r.id ? "جارٍ التأكيد..." : "تم الدفع"}
+        </button>
+      )}
+
+      {r.paid && !r.approved && (
+        <span className="text-xs text-amber font-semibold whitespace-nowrap pr-3">
+          بانتظار تاكيد المسؤول
+        </span>
+      )}
+    </div>
+  </li>
+))}
             </ol>
           </section>
         </div>
