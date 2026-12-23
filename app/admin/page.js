@@ -28,7 +28,7 @@ export default function AdminLoginPage() {
 
   return (
     <main className="max-w-sm mx-auto px-5 py-24">
-      <p className="eyebrow">يوم المباراة</p>
+      <p className="eyebrow">يوم المباراة</p> 
       <h1 className="font-display text-4xl mt-1 mb-6">دخول المسؤول</h1>
       <form onSubmit={submit} className="space-y-4">
         <input
@@ -40,7 +40,7 @@ export default function AdminLoginPage() {
           autoFocus
         />
         <button className="btn-primary w-full" disabled={loading}>
-          {loading ? 'جارٍ التحقق...' : 'دخول'}
+          {loading ? 'جارٍ التحقق....' : 'دخول'}
         </button>
         {error && <p className="text-rust text-sm">{error}</p>}
       </form>
