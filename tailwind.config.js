@@ -17,7 +17,7 @@ module.exports = {
         ink: '#0E2019',
       },
       fontFamily: {
-        display: ['var(--font-display)'],
+        display: ['var(--font-body)'],
         body: ['var(--font-body)'],
       },
     },
